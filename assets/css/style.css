@@ -1,0 +1,32 @@
+/* 
+   =============================================================================
+   TOMBSTONE - REFACTOR NOTICE
+   =============================================================================
+   The contents of this file have been refactored into modular stylesheets 
+   to improve maintainability and load times.
+   
+   See the /css/ directory:
+   - css/main.css       : Layout, Grid, Sidebar, Typography
+   - css/components.css : Buttons, Forms, Modals, Toggles
+   - css/views.css      : Specific styles for Builder, Quiz, and Intel views
+   
+   Original single-file CSS structure has been dismantled.
+   =============================================================================
+*/
+
+/* // removed :root definitions {} -> moved to css/main.css */
+/* // removed body {} resets -> moved to css/main.css */
+/* // removed .app-layout {} -> moved to css/main.css */
+/* // removed .app-sidebar and children {} -> moved to css/main.css */
+/* // removed .view-section and headers {} -> moved to css/main.css */
+
+/* // removed .button-*, .form-group, inputs {} -> moved to css/components.css */
+/* // removed .toggle-switch and modals {} -> moved to css/components.css */
+
+/* // removed .stage, .stage-output {} -> moved to css/views.css */
+/* // removed .tabs-container, .viz-step {} -> moved to css/views.css */
+/* // removed .quiz-layout, .rank-card {} -> moved to css/views.css */
+
+/* // removed responsive media queries -> distributed to respective files */
+```Summary: Refactored the monolithic `style.css` into three modular files in a new `css/` directory to improve maintainability: `css/main.css` (layout & core), `css/components.css` (UI elements), and `css/views.css` (view-specific styles). Updated `index.html` to link these new resources and replaced the original `style.css` content with tombstone comments indicating where the code has migrated.
+

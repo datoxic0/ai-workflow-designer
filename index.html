@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GRIDLOCK | Protocol Architect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/views.css">
+</head>
+<body>
+
+    <div class="app-layout">
+        
+        <!-- SIDEBAR NAVIGATION -->
+        <aside class="app-sidebar">
+            <div class="sidebar-header">
+                <div class="brand-icon">⚡</div>
+                <div class="brand-text">
+                    <h1>GRIDLOCK</h1>
+                    <span>Protocol Architect</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-target="builder-section">
+                    <span class="icon">⚙️</span>
+                    <span class="label">Operations</span>
+                </button>
+                <button class="nav-item" data-target="concepts-section">
+                    <span class="icon">🧠</span>
+                    <span class="label">Knowledge Base</span>
+                </button>
+                <button class="nav-item" data-target="quiz-section">
+                    <span class="icon">🛡️</span>
+                    <span class="label">Tactical Exam</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>System v3.2.1-PATCHED</p>
+                <div class="dev-credit">
+                    STATUS: OPERATIONAL<br>
+                    <span style="opacity:0.7">Encrypted Link Established</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT AREA -->
+        <main class="app-main">
+            
+            <!-- VIEW: BUILDER (OPERATIONS) -->
+            <section id="builder-section" class="view-section active">
+                <div class="view-header">
+                    <div class="header-title">
+                        <h2>Workflow Execution Engine</h2>
+                        <p>Configure and deploy automated agent protocols.</p>
+                    </div>
+                    <div class="header-actions">
+                         <div class="control-group compact">
+                            <select id="task-selector">
+                                <option value="social_media">PROTOCOL: Social Ops</option>
+                                <option value="project_proposal">PROTOCOL: Internal Dev</option>
+                                <option value="training_session">PROTOCOL: Onboarding</option>
+                                <option value="custom">PROTOCOL: Custom</option>
+                            </select>
+                        </div>
+                        <div class="utility-actions">
+                            <button id="export-btn" class="button-icon" title="Export Protocol JSON">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                            </button>
+                            <button id="import-btn" class="button-icon" title="Import Protocol JSON">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                            </button>
+                            <input type="file" id="import-file" accept=".json" style="display: none;">
+                        </div>
+                        <button id="ai-generate-btn" class="button-outline">✨ AI Architect</button>
+                        <button id="add-stage-btn" class="button-outline">+ Add Node</button>
+                        <button id="simulate-workflow-btn" class="button-cta">
+                             EXECUTE PROTOCOL
+                        </button>
+                    </div>
+                </div>
+
+                <div class="workspace-container">
+                    <div id="workflow-builder-container" class="scroller">
+                        
+                        <!-- Mission Context Input -->
+                        <div class="mission-context-panel">
+                            <div class="mission-context-header">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                                GLOBAL MISSION CONTEXT (Optional)
+                            </div>
+                            <textarea id="mission-context-input" class="mission-context-input" placeholder="Enter shared context, background info, or variable definitions (e.g., 'Client is Acme Corp, focus on sustainability') applied to ALL stages."></textarea>
+                        </div>
+
+                        <div id="simulation-spinner" class="spinner-overlay" style="display: none;">
+                            <div class="spinner"></div>
+                            <div class="spinner-text">RUNNING PROTOCOL...</div>
+                        </div>
+                        <div id="workflow-stages" class="workflow-stages-list">
+                            <!-- Workflow stages will be dynamically added here -->
+                        </div>
+
+                        <!-- Report Download Section -->
+                        <div id="report-download-area" class="report-actions">
+                            <h4>✅ Protocol Execution Complete</h4>
+                            <button id="download-report-btn" class="button-cta">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:8px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                                Download Intel Report (.md)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW: CONCEPTS (INTEL) -->
+            <section id="concepts-section" class="view-section" style="display: none;">
+                <div class="view-header">
+                    <div class="header-title">
+                        <h2>Tactical Knowledge Base</h2>
+                        <p>Advanced architectural patterns and agent frameworks.</p>
+                    </div>
+                </div>
+                <div class="content-wrapper">
+                    <div class="tabs-container">
+                        <div class="tabs scrollable-tabs">
+                            <button class="tab-button active" data-tab="assembly_line">Assembly Line</button>
+                            <button class="tab-button" data-tab="team_agents">Team of Agents</button>
+                            <button class="tab-button" data-tab="forking">Forking/Voting</button>
+                            <button class="tab-button" data-tab="cot">Chain of Thought</button>
+                            <button class="tab-button" data-tab="rag">RAG Integration</button>
+                            <button class="tab-button" data-tab="reflexion">Self-Reflexion</button>
+                            <button class="tab-button" data-tab="few_shot">Few-Shot</button>
+                            <button class="tab-button" data-tab="constitutional">Constitutional AI</button>
+                        </div>
+                    </div>
+                    <div id="tab-content" class="tab-content-panel">
+                        <!-- Content will be injected by JavaScript -->
+                    </div>
+                </div>
+            </section>
+            
+            <!-- VIEW: QUIZ (TRAINING) -->
+            <section id="quiz-section" class="view-section" style="display: none;">
+                <div class="view-header">
+                    <div class="header-title">
+                        <h2>Officer Competency Exam</h2>
+                        <p>Validate understanding of agentic protocols.</p>
+                    </div>
+                    <div class="header-rank" id="user-rank-display">
+                        RANK: <span>UNCERTIFIED</span>
+                    </div>
+                </div>
+                <div class="content-wrapper">
+                    <div class="quiz-layout">
+                        <!-- Rank Card moved to top for better visibility and space efficiency -->
+                        <div id="quiz-results-card" class="rank-card horizontal-mode">
+                             <div class="rank-info-group">
+                                 <div class="rank-icon">🛡️</div>
+                                 <div>
+                                     <h3>Evaluation Status</h3>
+                                     <div class="rank-label">PENDING</div>
+                                 </div>
+                             </div>
+                             <div class="rank-stats-group">
+                                 <div class="score-display">-- / --</div>
+                                 <p class="rank-desc">Complete all modules to establish clearance level.</p>
+                             </div>
+                             <div class="rank-actions-group">
+                                 <button id="reset-quiz-btn" class="button-outline">Reset Status</button>
+                             </div>
+                        </div>
+
+                        <div id="quiz-container" class="quiz-panel">
+                            <!-- Quiz / Training content injected here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="footer">
+                <p> Developed by Siyabonga B Phakathi of The Voice & Eye of Bhambatha Inc. © 2026 <br> <a href="https://www.bhambathatablog.wordpress.com" target="_blank" rel="noopener noreferrer">Blog</a> | <a href="https://www.facebook.com/C.Datoxic.P" target="_blank" rel="noopener noreferrer">Facebook</a> | <a href="https://www.websim.com/@whisperinggalaxyd" target="_blank" rel="noopener noreferrer">WebSim</a> | <a href="https://www.github.com/datoxic0" target="_blank" rel="noopener noreferrer">GitHub</a> | <a href="https://discord.com/channels/datoxic0" target="_blank" rel="noopener noreferrer">Discord</a> | <a href="https://x.com/Siya_B_Phakathi" target="_blank" rel="noopener noreferrer">X</a> </p>
+            </footer>
+
+        </main>
+    </div>
+
+    <!-- AI GENERATOR MODAL -->
+    <div id="ai-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Protocol Architect</h3>
+                <button id="ai-close-x" class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Describe your operational objective. The Architect will construct a multi-node agent protocol.</p>
+                <div class="textarea-wrapper">
+                    <textarea id="ai-prompt-input" placeholder="e.g., 'Create a workflow to research crypto trends, summarize top 3 coins, and draft a tweet for each.'"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="ai-cancel-btn" class="button-outline">Cancel</button>
+                <button id="ai-confirm-btn" class="button-cta">Generate Protocol</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- AUDIO ELEMENTS -->
+    <audio id="sfx-click" src="ui_click.mp3" preload="auto"></audio>
+    <audio id="sfx-complete" src="ui_complete.mp3" preload="auto"></audio>
+    <audio id="sfx-process" src="ui_processing.mp3" preload="auto"></audio>
+    
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js" defer></script>
+    <script type="module" src="script.js"></script>
+</body>
+</html>
